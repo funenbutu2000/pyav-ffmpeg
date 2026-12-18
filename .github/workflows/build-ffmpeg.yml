@@ -35,6 +35,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - os: macos-14
+            arch: arm64
+            shell: bash
           - os: ubuntu-24.04
             arch: x86_64
             shell: bash
@@ -127,7 +130,16 @@ jobs:
           path: artifacts/
           pattern: output-*
           merge-multiple: true
+      - name: Download the source tarballs
+        uses: actions/download-artifact@v8
+        with:
+          name: deps
+          path: sources/
       - name: Upload to release
         uses: softprops/action-gh-release@v3
         with:
-          files: artifacts/*.tar.gz
+          # The binaries, and the exact source tarballs they were built from
+          # (the LGPL asks that the source be available alongside the binaries).
+          files: |
+            artifacts/*.tar.gz
+            sources/*

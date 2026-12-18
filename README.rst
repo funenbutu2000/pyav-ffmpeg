@@ -7,7 +7,8 @@ resulting binaries contain no GPL components. Changes from upstream:
 
 - ``--enable-libx264`` / ``--enable-libx265`` are removed and the two libraries are not built.
 - The ``configure`` patch that moved libx264/libx265 out of FFmpeg's GPL list is dropped.
-- Only Linux x86_64 (manylinux) and Windows x86_64 are built. Pushing a tag publishes a release.
+- Only Linux x86_64 (manylinux), Windows x86_64 and macOS arm64 are built. Pushing a tag publishes a release.
+- Each release also carries the source tarballs of FFmpeg and every bundled library, exactly as they were built.
 
 The upstream description follows.
 
